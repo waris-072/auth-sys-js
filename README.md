@@ -1,24 +1,40 @@
-# Form Validation (JavaScript)
+# Login & Signup Authentication System
 
-This project is a simple client-side form validation system built using HTML, CSS, and JavaScript.
+This project is a multi-page login and signup system built using HTML, CSS, and JavaScript. It was developed by extending a previous form validation project into a more structured authentication flow.
 
 ## Purpose
-This project was created as part of revising core JavaScript fundamentals and strengthening understanding of DOM manipulation and input validation.
+The main goal of this project is to revise and strengthen core frontend concepts such as:
+- Form validation
+- DOM manipulation
+- State management in JavaScript
+- Modular code structure
 
 ## Features
-- Required field validation
-- Email validation
-- Prevents form submission on invalid data
+- Login and Signup pages
+- Real-time form validation
+- Password confirmation check
+- Email validation using regex
+- Dynamic submit button enabling/disabling
+- Basic authentication flow simulation
+- Improved UI styling and user feedback
 
 ## Tech Stack
 - HTML
 - CSS
 - JavaScript
 
-## What I Focused On
-- Writing validation logic without relying on libraries
-- Handling multiple error states
-- Improving user feedback through UI changes
+## Project Structure
+- login.html → Login page
+- signup.html → Signup page
+- home.html → Dashboard/home page
+- JS/ → Modular JavaScript files
+- CSS/ → Styling files
+
+## What I Improved
+- Refactored previous validation logic into reusable structure
+- Separated concerns into multiple JS files (auth, login, signup, home)
+- Improved UI styling for better user experience
+- Enhanced validation logic and error handling
 
 ## Status
-Revision project – focused on improving fundamentals 
+Learning project (actively improved and extended from form validation system)
