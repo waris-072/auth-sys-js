@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>form validation</title>  
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Sign_up Page</title>  
 </head>
 <body>
     <div id="container">
-        <h2> Practice form Validation</h2>
+        <h2> Login/Signup system</h2>
     
         <form action="" id="form">
             <h3> Sign up</h3>
@@ -20,14 +20,19 @@
             <span class="error"></span>
             <input type="password" name="confirm" id="confirm" placeholder="Confirm password">
             <span class="error"></span>
-            
-            
-            <span id="msg"></span>
-            <button id="btn" disabled>Submit</button>
+
+            <button id="btn" disabled>SignUp</button>
+            <br>
+            <span class="signupError"></span>
+
+            <br>
+            <span id="login">If you already signup click here...! </span>
+            <br>
+            <a href="login.html">Login</a>
         </form>
     </div>
 
-
-    <script src="script.js"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/signup.js"></script>
 </body>
 </html>

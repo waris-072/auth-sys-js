@@ -4,13 +4,14 @@
     email: false,
     confirm: false
 };
+checkForm(); 
 
  let nameInput = document.getElementById("name");
  nameInput.addEventListener("input", function(){
     let namePattern = /^[a-zA-Z\s]+$/;
     let name = nameInput.value.trim();
     if(!namePattern.test(name)){
-        showError(nameInput, "Name must contain only letters and spaces");
+        showError(nameInput, "contain only letters and spaces");
         state.name = false;
     } else {
         showSuccess(nameInput);
@@ -37,7 +38,7 @@ let passwordInput = document.getElementById("password");
 passwordInput.addEventListener("input", function(){
     let password = passwordInput.value.trim();
     if(password.length < 6){
-        showError(passwordInput, "Password must be >=6 chars");
+        showError(passwordInput, "must be >=6 chars");
         state.password = false;
     } else {
         showSuccess(passwordInput);
@@ -66,11 +67,30 @@ let form = document.getElementById("form");
 form.addEventListener("submit", function(e){
     e.preventDefault();
 
-        if(state.name && state.password && state.email && state.confirm){
-            alert("Form submitted successfully!");
-            clearErrors();
-                form.reset();
-        }
+    let signupError = document.querySelector(".signupError");
+    
+    let user = {   
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        password: passwordInput.value.trim()
+    };
+
+    let result = addUser(user);
+
+    if(result.success){
+        signupError.innerText = result.message;
+        signupError.style.color = "white";
+        signupError.style.textShadow = "2px 2px 2px green";
+        form.reset();
+        clearErrors();
+        checkForm();
+
+        window.location.href = "login.html";
+    } else {
+        signupError.innerText = result.message;
+        signupError.style.color = "white";
+        signupError.style.textShadow = "2px 2px 2px red"
+    }
 
 });
 
@@ -88,7 +108,9 @@ function showError(input, message){
 
     const error = input.nextElementSibling;
     if(error){
-        error.innerText = message;}
+        error.innerText = message;
+        error.style.color = "red";
+    }
 }
 
 function showSuccess(input){
