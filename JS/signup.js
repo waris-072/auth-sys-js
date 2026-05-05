@@ -1,17 +1,27 @@
- let state = {
+let nameInput = document.getElementById("name");
+let emailInput = document.getElementById("email");
+let passwordInput = document.getElementById("password");
+let confirmInput = document.getElementById("confirm");
+let state = {
     name: false,
-    password: false,
     email: false,
+    password: false,
     confirm: false
 };
-checkForm(); 
 
- let nameInput = document.getElementById("name");
+resetState();
+checkForm(); 
+clearErrors();
+
+// <================NAME VALIDATION==================>
  nameInput.addEventListener("input", function(){
-    let namePattern = /^[a-zA-Z\s]+$/;
     let name = nameInput.value.trim();
-    if(!namePattern.test(name)){
-        showError(nameInput, "contain only letters and spaces");
+
+    if(name === ""){
+        showError(nameInput, "Name is required");
+        state.name = false;
+    } else if(!isValidName(name)){
+        showError(nameInput, "Name must contain only letters and spaces");
         state.name = false;
     } else {
         showSuccess(nameInput);
@@ -20,11 +30,14 @@ checkForm();
     checkForm();
  });
 
-let emailInput = document.getElementById("email");
+// <================EMAIL VALIDATION==================>
 emailInput.addEventListener("input", function(){
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     let email = emailInput.value.trim();
-    if(!emailPattern.test(email)){
+
+    if(email === ""){
+        showError(emailInput, "Email is required");
+        state.email = false;
+    } else if(!isValidEmail(email)){
         showError(emailInput, "Enter valid email");
         state.email = false;
     } else {
@@ -34,11 +47,14 @@ emailInput.addEventListener("input", function(){
     checkForm();
 });
 
-let passwordInput = document.getElementById("password");
+// <================PASSWORD VALIDATION==================>
 passwordInput.addEventListener("input", function(){
     let password = passwordInput.value.trim();
-    if(password.length < 6){
-        showError(passwordInput, "must be >=6 chars");
+    if(password === ""){
+        showError(passwordInput, "Password is required");
+        state.password = false;
+    } else if(!isValidPassword(password)){
+        showError(passwordInput, "Password must be at least 6 characters long");
         state.password = false;
     } else {
         showSuccess(passwordInput);
@@ -48,12 +64,15 @@ passwordInput.addEventListener("input", function(){
     checkForm();
 });
 
-
-let confirmInput = document.getElementById("confirm");
+// <================CONFIRM PASSWORD VALIDATION==================>
 confirmInput.addEventListener("input", function(){
     let confirm = confirmInput.value.trim();
+
     let password1 = document.getElementById("password").value.trim();
-    if(confirm !== password1){
+    if(confirm === ""){
+        showError(confirmInput, "Please confirm your password");
+        state.confirm = false;
+    } else if(!doPasswordsMatch(password1, confirm)){
         showError(confirmInput, "Must be same as password!");
         state.confirm = false;
     } else {
@@ -63,29 +82,51 @@ confirmInput.addEventListener("input", function(){
     checkForm();
 });
 
+// <================FORM SUBMISSION==================>
 let form = document.getElementById("form");
 form.addEventListener("submit", function(e){
     e.preventDefault();
 
     let signupError = document.querySelector(".signupError");
     
-    let user = {   
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        password: passwordInput.value.trim()
-    };
+    // <=======CALLING VALUE OF THE INPUTS ========>
+    let name = nameInput.value.trim();
+    let email = emailInput.value.trim().toLowerCase();
+    let password = passwordInput.value.trim();
+    let confirm = confirmInput.value.trim();
 
+        if(
+        name === "" ||
+        email === "" ||
+        password === "" ||
+        confirm === "" ||
+        !isValidName(name) ||
+        !isValidEmail(email) ||
+        !isValidPassword(password) ||
+        !doPasswordsMatch(password, confirm)
+        ){
+            signupError.innerText = "Please fix errors before submitting";
+            signupError.style.color = "red";
+            return;
+        }
+
+    let user = {name, email, password};
     let result = addUser(user);
 
     if(result.success){
         signupError.innerText = result.message;
         signupError.style.color = "white";
         signupError.style.textShadow = "2px 2px 2px green";
+
         form.reset();
         clearErrors();
+        resetState();
         checkForm();
 
+       setTimeout(function(){
         window.location.href = "login.html";
+       }, 1000);
+
     } else {
         signupError.innerText = result.message;
         signupError.style.color = "white";
@@ -94,6 +135,7 @@ form.addEventListener("submit", function(e){
 
 });
 
+// <================HELPER FUNCTIONS==================>
 function checkForm(){
     let btn = document.getElementById("btn");
     if(state.name && state.password && state.email && state.confirm){
@@ -103,30 +145,9 @@ function checkForm(){
     }
 }
 
-function showError(input, message){
-    input.style.border = "2px solid red";
-
-    const error = input.nextElementSibling;
-    if(error){
-        error.innerText = message;
-        error.style.color = "red";
-    }
-}
-
-function showSuccess(input){
-    input.style.border = "2px solid green";
-    const success = input.nextElementSibling;
-    if(success){
-        success.innerText = "";
-    }
-}
-
-function clearErrors(){
-    const inputs = document.querySelectorAll("input");
-    inputs.forEach(input =>{
-        input.style.border = "";
-        if(input.nextElementSibling){
-            input.nextElementSibling.innerText = "";
-        }
-    })
+function resetState(){
+    state.name = false;
+    state.email = false;
+    state.password = false;
+    state.confirm = false;
 }

@@ -7,9 +7,11 @@ function saveUsers(users){
     localStorage.setItem("users", JSON.stringify(users))
 };
 
+// <=========SIGNUP FUNCTION=======>
 function addUser(newUser){
     let users = getUsers();
-    let existingUser = users.find(user => user.email === newUser.email)
+    newUser.email = newUser.email.trim().toLowerCase();
+    let existingUser = users.find(user => user.email === newUser.email);
 
     if(existingUser){
         return { success: false, message:"This email already exists!"}
@@ -22,7 +24,8 @@ function addUser(newUser){
 
 function loginUser(loginEmail, loginPassword){
     let users = getUsers();
-    let user = users.find(user => user.email === loginEmail)
+    loginEmail = loginEmail.trim().toLowerCase();
+    let user = users.find(user => user.email === loginEmail);
     if(!user){
         return { success: false, message:"Email does not exists!"}
     }
